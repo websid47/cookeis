@@ -1,359 +1,759 @@
-/* --- 1. VARIABLES & COLORS --- */
+/* ============================================================
+   RAMY COUKIES — Microsoft Windows 2000 Style
+   ============================================================ */
+
+/* --- 1. FONTS --- */
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap');
+
+/* --- 2. VARIABLES --- */
 :root {
-    --creme-green: #D4E0C8;
-    --cookie-brown: #4A3B32;
-    --dark-brown: #2C221C;
-    --accent-green: #8FA97B;
-    --white: #FFFFFF;
-    --border-thick: 3px solid var(--cookie-brown);
-    --shadow-hard: 6px 6px 0px var(--cookie-brown);
-    --shadow-hover: 8px 8px 0px var(--cookie-brown);
-    --font-heading: 'Syne', sans-serif;
-    --font-body: 'Space Grotesk', sans-serif;
+    --win-bg:        #D4D0C8;  /* Classic Win2k desktop grey */
+    --win-face:      #ECE9D8;  /* Window/control face color  */
+    --win-title-from:#0A246A;  /* Title bar gradient start   */
+    --win-title-to:  #A6CAF0;  /* Title bar gradient end     */
+    --win-title-text:#FFFFFF;
+    --win-text:      #000000;
+    --win-link:      #0000FF;
+    --win-link-visited:#551A8B;
+    --win-highlight: #316AC5;  /* Selected item blue         */
+    --win-highlight-text:#FFFFFF;
+    --win-border-lt: #FFFFFF;  /* Light edge of bevel        */
+    --win-border-dk: #808080;  /* Dark edge of bevel         */
+    --win-border-sh: #404040;  /* Deepest shadow             */
+    --win-scrollbar: #C0C0C0;
+    --win-button:    #ECE9D8;
+    --font-ui:       'MS Sans Serif', 'Microsoft Sans Serif', Tahoma, Arial, sans-serif;
+    --font-mono:     'Courier New', monospace;
 }
 
-/* --- 2. RESET & BASE --- */
-* {
+/* --- 3. RESET & BASE --- */
+*, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-body {
-    font-family: var(--font-body);
-    background-color: var(--creme-green);
-    color: var(--cookie-brown);
-    line-height: 1.6;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+html {
+    background: #3A6EA5; /* Windows 2000 default desktop blue */
+    min-height: 100%;
 }
 
-h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading);
-    text-transform: uppercase;
-    font-weight: 800;
-    line-height: 1.1;
-    margin-bottom: 1rem;
+body {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    background: #3A6EA5;
+    color: var(--win-text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
 }
 
 a {
-    text-decoration: none;
-    color: inherit;
-    transition: 0.2s;
-}
-
-ul {
-    list-style: none;
-}
-
-img {
-    max-width: 100%;
-    display: block;
-}
-
-/* --- 3. BUTTONS --- */
-.btn {
-    display: inline-block;
-    background: var(--cookie-brown);
-    color: var(--creme-green);
-    padding: 12px 24px;
-    font-weight: 700;
-    text-transform: uppercase;
-    border: var(--border-thick);
-    box-shadow: 4px 4px 0px var(--dark-brown);
-    transition: all 0.2s;
+    color: var(--win-link);
+    text-decoration: underline;
     cursor: pointer;
-    font-family: var(--font-body);
-    border-radius: 0; /* Brutalist square edges */
-    font-size: 1rem;
+}
+a:visited { color: var(--win-link-visited); }
+a:hover   { color: #FF0000; }
+
+ul { list-style: none; }
+
+img { max-width: 100%; display: block; }
+
+/* ============================================================
+   RAISED & SUNKEN 3-D BEVEL EFFECTS
+   ============================================================ */
+.bevel-raised {
+    border-top:    2px solid var(--win-border-lt);
+    border-left:   2px solid var(--win-border-lt);
+    border-bottom: 2px solid var(--win-border-sh);
+    border-right:  2px solid var(--win-border-sh);
+}
+.bevel-sunken {
+    border-top:    2px solid var(--win-border-sh);
+    border-left:   2px solid var(--win-border-sh);
+    border-bottom: 2px solid var(--win-border-lt);
+    border-right:  2px solid var(--win-border-lt);
+}
+.bevel-field {
+    border-top:    1px solid var(--win-border-dk);
+    border-left:   1px solid var(--win-border-dk);
+    border-bottom: 1px solid var(--win-border-lt);
+    border-right:  1px solid var(--win-border-lt);
 }
 
-.btn:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0px var(--dark-brown);
-    background: var(--dark-brown);
-    color: var(--white);
+/* ============================================================
+   WINDOW FRAME
+   ============================================================ */
+.win-window {
+    background: var(--win-face);
+    padding: 3px;
+    border-top:    2px solid var(--win-border-lt);
+    border-left:   2px solid var(--win-border-lt);
+    border-bottom: 2px solid var(--win-border-sh);
+    border-right:  2px solid var(--win-border-sh);
+    margin-bottom: 8px;
 }
 
-.btn:active {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0px var(--dark-brown);
-}
-
-.btn-secondary {
-    background: var(--white);
-    color: var(--cookie-brown);
-}
-
-.btn-secondary:hover {
-    background: var(--cookie-brown);
-    color: var(--white);
-}
-
-.btn-whatsapp {
-    background: #25D366;
-    color: white;
-    text-shadow: 1px 1px 0 #000;
-    border-color: #128C7E;
-}
-
-.btn-viber {
-    background: #7360f2;
-    color: white;
-    text-shadow: 1px 1px 0 #000;
-    border-color: #5b4bc4;
-}
-
-/* --- 4. HEADER & NAVIGATION --- */
-header {
-    border-bottom: var(--border-thick);
-    padding: 20px;
-    background: var(--creme-green);
-    position: sticky;
-    top: 0;
-    z-index: 100;
+/* Title bar */
+.win-titlebar {
+    background: linear-gradient(to right, var(--win-title-from), var(--win-title-to));
+    color: var(--win-title-text);
+    padding: 3px 6px;
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
+    font-size: 11px;
+    font-weight: bold;
+    user-select: none;
+    margin-bottom: 2px;
 }
 
-.logo {
-    font-size: 1.8rem;
-    font-weight: 800;
-    letter-spacing: -1px;
-    font-family: var(--font-heading);
-}
-
-nav ul {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-nav a {
-    font-weight: 700;
-    font-size: 1.1rem;
-    padding: 5px 10px;
-    border: 2px solid transparent;
-}
-
-nav a:hover,
-nav a.active {
-    border: 2px solid var(--cookie-brown);
-    background: var(--white);
-    box-shadow: 3px 3px 0px var(--cookie-brown);
-}
-
-.cart-link {
-    position: relative;
-    border: var(--border-thick);
-    padding: 8px 15px;
-    background: var(--white);
-    font-weight: 800;
-    box-shadow: 3px 3px 0px var(--dark-brown);
-}
-
-.cart-link:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 5px 5px 0px var(--dark-brown);
-}
-
-.cart-count {
-    position: absolute;
-    top: -10px;
-    right: -10px;
-    background: var(--accent-green);
-    color: var(--dark-brown);
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
+.win-titlebar .title-left {
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-size: 0.8rem;
-    border: 2px solid var(--cookie-brown);
-    font-weight: 800;
+    gap: 6px;
 }
 
-/* --- 5. LAYOUT UTILITIES --- */
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 40px 20px;
-    flex: 1; /* Pushes footer down */
-    width: 100%;
-}
-
-.section-title {
-    font-size: 3rem;
-    margin-bottom: 40px;
-    border-left: 15px solid var(--cookie-brown);
-    padding-left: 20px;
-    text-shadow: 4px 4px 0px var(--white);
+.win-titlebar .title-icon {
+    width: 16px;
+    height: 16px;
+    font-size: 14px;
     line-height: 1;
 }
 
-/* --- 6. HERO SECTION (INDEX) --- */
-.hero {
+.win-titlebar .win-controls {
+    display: flex;
+    gap: 2px;
+}
+
+.win-ctrl-btn {
+    width: 16px;
+    height: 14px;
+    font-size: 9px;
+    font-family: var(--font-ui);
+    background: var(--win-button);
+    border-top:    1px solid var(--win-border-lt);
+    border-left:   1px solid var(--win-border-lt);
+    border-bottom: 1px solid var(--win-border-sh);
+    border-right:  1px solid var(--win-border-sh);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    padding: 0;
+    color: var(--win-text);
+    text-decoration: none;
+}
+
+.win-ctrl-btn:hover {
+    color: var(--win-text);
+    text-decoration: none;
+}
+
+.win-ctrl-close {
+    font-weight: bold;
+    font-size: 10px;
+}
+
+/* Window client area */
+.win-client {
+    background: var(--win-face);
+    padding: 6px;
+}
+
+/* ============================================================
+   MENU BAR
+   ============================================================ */
+.win-menubar {
+    background: var(--win-face);
+    border-bottom: 1px solid var(--win-border-dk);
+    padding: 1px 4px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+}
+
+.win-menubar a {
+    color: var(--win-text);
+    text-decoration: none;
+    padding: 3px 8px;
+    font-size: 11px;
+    display: inline-block;
+}
+
+.win-menubar a:hover,
+.win-menubar a.active {
+    background: var(--win-highlight);
+    color: var(--win-highlight-text);
+    text-decoration: none;
+}
+
+/* ============================================================
+   TOOLBAR
+   ============================================================ */
+.win-toolbar {
+    background: var(--win-face);
+    border-bottom: 1px solid var(--win-border-dk);
+    padding: 2px 4px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-wrap: wrap;
+}
+
+.win-toolbar-sep {
+    width: 1px;
+    height: 20px;
+    background: var(--win-border-dk);
+    margin: 0 3px;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn,
+button,
+input[type="submit"],
+input[type="button"] {
+    display: inline-block;
+    background: var(--win-button);
+    color: var(--win-text);
+    font-family: var(--font-ui);
+    font-size: 11px;
+    padding: 4px 14px;
+    cursor: pointer;
+    text-decoration: none;
+    border-top:    2px solid var(--win-border-lt);
+    border-left:   2px solid var(--win-border-lt);
+    border-bottom: 2px solid var(--win-border-sh);
+    border-right:  2px solid var(--win-border-sh);
+    white-space: nowrap;
+    min-width: 75px;
     text-align: center;
-    padding: 80px 20px;
-    border-bottom: var(--border-thick);
-    background: var(--white);
+    line-height: 1.4;
+}
+
+.btn:hover,
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+    background: var(--win-button);
+    text-decoration: none;
+    color: var(--win-text);
+}
+
+.btn:active,
+button:active,
+input[type="submit"]:active,
+input[type="button"]:active {
+    border-top:    2px solid var(--win-border-sh);
+    border-left:   2px solid var(--win-border-sh);
+    border-bottom: 2px solid var(--win-border-lt);
+    border-right:  2px solid var(--win-border-lt);
+    padding: 5px 13px 3px 15px;
+}
+
+/* Default / focused button outline */
+.btn-default {
+    border: 2px solid var(--win-title-from);
+    box-shadow: inset 0 0 0 1px var(--win-border-lt);
+}
+
+/* Toolbar icon buttons */
+.win-tb-btn {
+    min-width: 24px;
+    width: auto;
+    padding: 2px 4px;
+    font-size: 16px;
+    border-top:    1px solid var(--win-border-lt);
+    border-left:   1px solid var(--win-border-lt);
+    border-bottom: 1px solid var(--win-border-sh);
+    border-right:  1px solid var(--win-border-sh);
+    background: var(--win-face);
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--win-text);
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+    font-family: var(--font-ui);
+}
+
+.win-tb-btn:hover {
+    background: var(--win-highlight);
+    color: var(--win-highlight-text);
+    text-decoration: none;
+    border-top:    1px solid var(--win-border-lt);
+    border-left:   1px solid var(--win-border-lt);
+    border-bottom: 1px solid var(--win-border-dk);
+    border-right:  1px solid var(--win-border-dk);
+}
+
+/* ============================================================
+   HEADER / TOP-LEVEL APP WINDOW
+   ============================================================ */
+header.app-window {
+    background: var(--win-bg);
+    border-top:    2px solid var(--win-border-lt);
+    border-left:   2px solid var(--win-border-lt);
+    border-bottom: 2px solid var(--win-border-sh);
+    border-right:  2px solid var(--win-border-sh);
+    margin-bottom: 8px;
+}
+
+.app-titlebar {
+    background: linear-gradient(to right, var(--win-title-from), var(--win-title-to));
+    padding: 3px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+}
+
+.app-titlebar .app-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.app-titlebar .app-controls {
+    display: flex;
+    gap: 2px;
+}
+
+/* ============================================================
+   STATUS BAR
+   ============================================================ */
+.win-statusbar {
+    background: var(--win-face);
+    border-top: 1px solid var(--win-border-dk);
+    padding: 2px 6px;
+    display: flex;
+    gap: 4px;
+    font-size: 11px;
+    align-items: center;
+}
+
+.win-status-pane {
+    border-top:    1px solid var(--win-border-sh);
+    border-left:   1px solid var(--win-border-sh);
+    border-bottom: 1px solid var(--win-border-lt);
+    border-right:  1px solid var(--win-border-lt);
+    padding: 1px 6px;
+    flex: 1;
+}
+
+/* ============================================================
+   TASKBAR (BOTTOM)
+   ============================================================ */
+.win-taskbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    background: var(--win-bg);
+    border-top: 2px solid var(--win-border-lt);
+    display: flex;
+    align-items: center;
+    padding: 0 2px;
+    gap: 4px;
+    z-index: 9999;
+}
+
+.win-start-btn {
+    background: var(--win-button);
+    border-top:    2px solid var(--win-border-lt);
+    border-left:   2px solid var(--win-border-lt);
+    border-bottom: 2px solid var(--win-border-sh);
+    border-right:  2px solid var(--win-border-sh);
+    padding: 2px 8px;
+    font-weight: bold;
+    font-size: 11px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    text-decoration: none;
+    color: var(--win-text);
+    white-space: nowrap;
+    font-family: var(--font-ui);
+}
+
+.win-start-btn:hover {
+    color: var(--win-text);
+    text-decoration: none;
+}
+
+.taskbar-sep {
+    width: 1px;
+    height: 20px;
+    background: var(--win-border-dk);
+    margin: 0 2px;
+}
+
+.taskbar-item {
+    background: var(--win-button);
+    border-top:    1px solid var(--win-border-lt);
+    border-left:   1px solid var(--win-border-lt);
+    border-bottom: 1px solid var(--win-border-sh);
+    border-right:  1px solid var(--win-border-sh);
+    padding: 2px 8px;
+    font-size: 11px;
+    cursor: pointer;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--win-text);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.taskbar-item:hover, .taskbar-item.active {
+    border-top:    1px solid var(--win-border-sh);
+    border-left:   1px solid var(--win-border-sh);
+    border-bottom: 1px solid var(--win-border-lt);
+    border-right:  1px solid var(--win-border-lt);
+    background: var(--win-bg);
+    color: var(--win-text);
+    text-decoration: none;
+}
+
+.taskbar-clock {
+    margin-left: auto;
+    background: var(--win-bg);
+    border-top:    1px solid var(--win-border-sh);
+    border-left:   1px solid var(--win-border-sh);
+    border-bottom: 1px solid var(--win-border-lt);
+    border-right:  1px solid var(--win-border-lt);
+    padding: 2px 8px;
+    font-size: 11px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+}
+
+/* ============================================================
+   LAYOUT / CONTAINER
+   ============================================================ */
+.main-workspace {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 36px; /* room for taskbar */
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+/* ============================================================
+   HERO / MARQUEE BANNER
+   ============================================================ */
+.hero {
+    background: var(--win-face);
+    border-top:    2px solid var(--win-border-lt);
+    border-left:   2px solid var(--win-border-lt);
+    border-bottom: 2px solid var(--win-border-sh);
+    border-right:  2px solid var(--win-border-sh);
+    padding: 0;
+    overflow: hidden;
+}
+
+.hero-titlebar {
+    background: linear-gradient(to right, var(--win-title-from), var(--win-title-to));
+    padding: 3px 6px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hero-body {
+    padding: 16px;
+    text-align: center;
+    background: var(--win-face);
+}
+
+.hero-body .marquee-bar {
+    background: #000080;
+    color: #fff;
+    padding: 2px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    margin-bottom: 12px;
+    font-size: 12px;
+}
+
+.hero-body .marquee-bar marquee {
+    display: block;
 }
 
 .hero h1 {
-    font-size: 4rem;
-    margin-bottom: 20px;
-    color: var(--cookie-brown);
+    font-family: var(--font-ui);
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #000080;
+    text-transform: none;
 }
 
 .hero p {
-    font-size: 1.5rem;
-    max-width: 700px;
-    margin: 0 auto 30px;
-    font-weight: 700;
+    font-size: 12px;
+    max-width: 600px;
+    margin: 0 auto 14px;
+    color: var(--win-text);
+    line-height: 1.5;
+    font-family: var(--font-ui);
 }
 
-/* --- 7. PRODUCT GRID (MENU & INDEX) --- */
+.hero .btn-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ============================================================
+   SECTION TITLE (GROUP BOX STYLE)
+   ============================================================ */
+.section-title-wrap {
+    margin: 12px 0 8px;
+    border: 1px solid var(--win-border-dk);
+    padding: 0 8px 6px;
+    position: relative;
+}
+
+.section-title {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: none;
+    background: var(--win-face);
+    padding: 0 4px;
+    position: absolute;
+    top: -8px;
+    left: 8px;
+    color: var(--win-text);
+    line-height: 1;
+    margin: 0;
+}
+
+/* ============================================================
+   PRODUCT GRID
+   ============================================================ */
 .product-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 40px;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+    padding: 12px 0 6px;
 }
 
 .product-card {
-    background: var(--white);
-    border: var(--border-thick);
-    box-shadow: var(--shadow-hard);
-    transition: transform 0.2s;
+    background: var(--win-face);
+    border-top:    2px solid var(--win-border-lt);
+    border-left:   2px solid var(--win-border-lt);
+    border-bottom: 2px solid var(--win-border-sh);
+    border-right:  2px solid var(--win-border-sh);
     display: flex;
     flex-direction: column;
+    transition: none;
+    cursor: default;
 }
 
 .product-card:hover {
-    transform: translate(-4px, -4px);
-    box-shadow: var(--shadow-hover);
+    transform: none;
+    box-shadow: none;
+}
+
+/* Small title bar for each product card */
+.product-card-titlebar {
+    background: linear-gradient(to right, #808080, #C0C0C0);
+    padding: 2px 5px;
+    font-size: 10px;
+    font-weight: bold;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.product-card-titlebar.active-card {
+    background: linear-gradient(to right, var(--win-title-from), var(--win-title-to));
 }
 
 .product-img {
     width: 100%;
-    height: 250px;
+    height: 140px;
     object-fit: cover;
-    border-bottom: var(--border-thick);
-    background: #eee;
+    border-bottom: 1px solid var(--win-border-dk);
+    display: block;
 }
 
 .product-info {
-    padding: 20px;
+    padding: 8px;
     flex-grow: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 6px;
 }
 
 .product-title {
-    font-size: 1.8rem;
-    margin-bottom: 10px;
+    font-size: 11px;
+    font-weight: bold;
+    font-family: var(--font-ui);
+    margin-bottom: 0;
+    text-transform: none;
+    line-height: 1.3;
 }
 
 .product-price {
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: var(--accent-green);
-    margin-bottom: 20px;
-    text-shadow: 1px 1px 0 var(--cookie-brown);
+    font-size: 13px;
+    font-weight: bold;
+    color: #000080;
+    margin-bottom: 0;
+    text-shadow: none;
 }
 
-/* --- 8. FORMS (CONTACT, CART, ADMIN) --- */
+/* ============================================================
+   FORMS
+   ============================================================ */
 .form-group {
-    margin-bottom: 20px;
+    margin-bottom: 10px;
 }
 
 .form-group label {
     display: block;
-    font-weight: 700;
-    margin-bottom: 8px;
-    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 3px;
+    font-size: 11px;
+    font-family: var(--font-ui);
 }
 
 .form-group input,
 .form-group textarea,
 .form-group select {
     width: 100%;
-    padding: 15px;
-    border: var(--border-thick);
-    background: var(--white);
-    font-family: var(--font-body);
-    font-size: 1rem;
+    padding: 3px 5px;
+    border-top:    1px solid var(--win-border-sh);
+    border-left:   1px solid var(--win-border-sh);
+    border-bottom: 1px solid var(--win-border-lt);
+    border-right:  1px solid var(--win-border-lt);
+    background: #fff;
+    font-family: var(--font-ui);
+    font-size: 11px;
     border-radius: 0;
-    color: var(--cookie-brown);
+    color: var(--win-text);
+    outline: none;
 }
 
 .form-group input:focus,
 .form-group textarea:focus,
 .form-group select:focus {
-    outline: 2px solid var(--cookie-brown);
-    box-shadow: 4px 4px 0px var(--accent-green);
+    outline: 1px dotted var(--win-text);
+    box-shadow: none;
 }
 
-/* --- 9. CART PAGE SPECIFIC --- */
+.form-group textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+/* ============================================================
+   CART PAGE
+   ============================================================ */
 .cart-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 2px solid var(--cookie-brown);
-    padding: 15px 0;
-    font-size: 1.2rem;
-    font-weight: 700;
+    border-bottom: 1px solid var(--win-border-dk);
+    padding: 6px 4px;
+    font-size: 11px;
+    font-family: var(--font-ui);
+}
+
+.cart-item:nth-child(even) {
+    background: #F0F0F0;
 }
 
 .cart-total {
-    font-size: 2rem;
+    font-size: 14px;
     text-align: right;
-    margin: 30px 0;
-    font-weight: 800;
-    border-top: var(--border-thick);
-    padding-top: 20px;
+    margin: 10px 0;
+    font-weight: bold;
+    border-top: 2px solid var(--win-border-sh);
+    padding-top: 8px;
+    font-family: var(--font-ui);
 }
 
-/* --- 10. ADMIN PANEL SPECIFIC --- */
+/* ============================================================
+   ADMIN TABLE
+   ============================================================ */
 .admin-panel {
-    border: 5px dashed var(--cookie-brown);
-    padding: 30px;
-    background: var(--white);
-    margin-top: 40px;
+    border: 2px inset var(--win-border-sh);
+    padding: 12px;
+    background: var(--win-face);
 }
 
 .admin-table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 20px;
+    font-size: 11px;
+    font-family: var(--font-ui);
 }
 
 .admin-table th,
 .admin-table td {
-    border: 2px solid var(--cookie-brown);
-    padding: 10px;
+    border: 1px solid var(--win-border-dk);
+    padding: 3px 6px;
     text-align: left;
 }
 
 .admin-table th {
-    background: var(--cookie-brown);
-    color: var(--creme-green);
+    background: #D0D0D0;
+    font-weight: bold;
+    border-top:    1px solid var(--win-border-lt);
+    border-left:   1px solid var(--win-border-lt);
+    border-bottom: 1px solid var(--win-border-sh);
+    border-right:  1px solid var(--win-border-sh);
 }
 
-/* --- 11. ABOUT & CONTACT SPECIFIC --- */
+.admin-table tr:nth-child(even) td {
+    background: #F0F0F0;
+}
+
+.admin-table tr:hover td {
+    background: var(--win-highlight);
+    color: var(--win-highlight-text);
+}
+
+/* ============================================================
+   INFO GRID
+   ============================================================ */
 .info-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 8px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
     .info-grid {
         grid-template-columns: 1fr 1fr;
     }
@@ -361,52 +761,188 @@ nav a.active {
 
 .map-placeholder {
     width: 100%;
-    height: 300px;
+    height: 200px;
     background: #ccc;
-    border: var(--border-thick);
+    border-top:    1px solid var(--win-border-sh);
+    border-left:   1px solid var(--win-border-sh);
+    border-bottom: 1px solid var(--win-border-lt);
+    border-right:  1px solid var(--win-border-lt);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 700;
-    background-image: url('https://media.giphy.com/media/v1.Y2lkYTc5MzYxLWVjZmYtNDk5YS1iYWQ1LTk5ZjQ5MjQ5ZjQ5Mi9naXBoeS5naWY/giphy.gif'); /* Fun placeholder */
-    background-size: cover;
+    font-weight: bold;
+    font-size: 11px;
 }
 
-/* --- 12. FOOTER --- */
+/* ============================================================
+   FOOTER / STATUS LINE
+   ============================================================ */
 footer {
-    background: var(--cookie-brown);
-    color: var(--creme-green);
-    text-align: center;
-    padding: 30px;
-    border-top: var(--border-thick);
-    margin-top: auto;
+    background: var(--win-face);
+    border-top:    1px solid var(--win-border-dk);
+    padding: 3px 8px;
+    font-size: 10px;
+    color: var(--win-text);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    border-top:    2px solid var(--win-border-lt);
+    border-left:   2px solid var(--win-border-lt);
+    border-bottom: 2px solid var(--win-border-sh);
+    border-right:  2px solid var(--win-border-sh);
 }
 
-/* --- 13. RESPONSIVE MEDIA QUERIES --- */
-@media (max-width: 768px) {
-    .hero h1 {
-        font-size: 2.5rem;
-    }
+footer a {
+    color: var(--win-link);
+    text-decoration: underline;
+}
 
-    .hero p {
-        font-size: 1.2rem;
-    }
+/* ============================================================
+   DIALOGUE BOXES / ALERTS
+   ============================================================ */
+.win-dialog {
+    background: var(--win-face);
+    border-top:    2px solid var(--win-border-lt);
+    border-left:   2px solid var(--win-border-lt);
+    border-bottom: 2px solid var(--win-border-sh);
+    border-right:  2px solid var(--win-border-sh);
+    padding: 3px;
+    max-width: 400px;
+    margin: 0 auto;
+}
 
-    nav ul {
-        justify-content: center;
-        width: 100%;
-        gap: 10px;
-    }
+.win-dialog-body {
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
 
-    header {
-        justify-content: center;
-    }
+.win-dialog-icon {
+    font-size: 32px;
+    flex-shrink: 0;
+}
 
-    .logo {
-        margin-bottom: 10px;
-    }
+.win-dialog-text {
+    font-size: 11px;
+    line-height: 1.5;
+}
 
-    .section-title {
-        font-size: 2rem;
-    }
+.win-dialog-footer {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px 0 4px;
+    border-top: 1px solid var(--win-border-dk);
+}
+
+/* ============================================================
+   PROGRESS BAR
+   ============================================================ */
+.win-progress {
+    height: 14px;
+    background: #fff;
+    border-top:    1px solid var(--win-border-sh);
+    border-left:   1px solid var(--win-border-sh);
+    border-bottom: 1px solid var(--win-border-lt);
+    border-right:  1px solid var(--win-border-lt);
+    overflow: hidden;
+    position: relative;
+}
+
+.win-progress-bar {
+    height: 100%;
+    background: #000080;
+    width: 0;
+    animation: fill-bar 3s ease forwards;
+}
+
+@keyframes fill-bar {
+    to { width: 100%; }
+}
+
+/* ============================================================
+   SCROLLBAR (Webkit styling)
+   ============================================================ */
+::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+}
+::-webkit-scrollbar-track {
+    background: var(--win-bg);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--win-scrollbar);
+    border-top:    1px solid var(--win-border-lt);
+    border-left:   1px solid var(--win-border-lt);
+    border-bottom: 1px solid var(--win-border-sh);
+    border-right:  1px solid var(--win-border-sh);
+}
+::-webkit-scrollbar-button {
+    background: var(--win-bg);
+    height: 16px;
+    width: 16px;
+    border-top:    1px solid var(--win-border-lt);
+    border-left:   1px solid var(--win-border-lt);
+    border-bottom: 1px solid var(--win-border-sh);
+    border-right:  1px solid var(--win-border-sh);
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+.win-panel {
+    background: var(--win-face);
+    border-top:    2px solid var(--win-border-lt);
+    border-left:   2px solid var(--win-border-lt);
+    border-bottom: 2px solid var(--win-border-sh);
+    border-right:  2px solid var(--win-border-sh);
+    padding: 6px;
+}
+
+.cart-link {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    text-decoration: none;
+    color: var(--win-text);
+    border-top:    1px solid var(--win-border-lt);
+    border-left:   1px solid var(--win-border-lt);
+    border-bottom: 1px solid var(--win-border-sh);
+    border-right:  1px solid var(--win-border-sh);
+    padding: 2px 8px;
+    background: var(--win-face);
+}
+
+.cart-link:hover {
+    background: var(--win-highlight);
+    color: var(--win-highlight-text);
+}
+
+.cart-count {
+    background: #FF0000;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 9px;
+    width: 14px;
+    height: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    border: 1px solid #800000;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 600px) {
+    body { padding: 4px; }
+    .win-menubar { font-size: 10px; }
+    .product-grid { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 16px; }
 }

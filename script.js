@@ -114,13 +114,17 @@ function renderProductsIfNeeded() {
     products.forEach(p => {
         grid.innerHTML += `
             <div class="product-card">
+                <div class="product-card-titlebar">
+                    <span>🍪</span>
+                    <span>${p.name}</span>
+                </div>
                 <img src="${p.img}" alt="${p.name}" class="product-img">
                 <div class="product-info">
                     <div>
                         <div class="product-title">${p.name}</div>
                         <div class="product-price">$${p.price}</div>
                     </div>
-                    <button class="btn" onclick="addToCart(${p.id})">ADD TO CART</button>
+                    <button class="btn btn-default" onclick="addToCart(${p.id})">Add to Cart</button>
                 </div>
             </div>
         `;
