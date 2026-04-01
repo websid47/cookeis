@@ -3,58 +3,197 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ramy Coukies | Homemade & Dangerous</title>
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Syne:wght@800&display=swap" rel="stylesheet">
-    <!-- Styles -->
+    <title>Ramy Coukies - Microsoft Internet Explorer</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <!-- HEADER -->
-    <header>
-        <div class="logo">RAMY COUKIES 🍪</div>
-        <nav>
-            <ul>
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="menu.html">Menu</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="admin.html">Admin</a></li>
-            </ul>
-        </nav>
-        <a href="cart.html" class="cart-link">
-            CART <span class="cart-count" id="cartCount">0</span>
-        </a>
-    </header>
+    <!-- ═══════════════════════════════════════════════
+         APPLICATION WINDOW
+    ═══════════════════════════════════════════════ -->
+    <div class="win-window" id="appWindow" style="max-width:1200px; margin:0 auto;">
 
-    <!-- HERO -->
-    <section class="hero">
-        <h1>STOP STUDYING.<br>START EATING.</h1>
-        <p>Homemade cookies baked by Ramy. No preservatives, just vibes. Perfect for late-night cramming or ignoring your responsibilities.</p>
-        <a href="menu.html" class="btn">SEE THE GOODS</a>
-    </section>
+        <!-- Title Bar -->
+        <div class="app-titlebar">
+            <div class="app-title">
+                <span>🍪</span>
+                <span>Ramy Coukies - Homemade &amp; Dangerous - Microsoft Internet Explorer</span>
+            </div>
+            <div class="app-controls">
+                <span class="win-ctrl-btn">_</span>
+                <span class="win-ctrl-btn">□</span>
+                <span class="win-ctrl-btn win-ctrl-close">✕</span>
+            </div>
+        </div>
 
-    <!-- FEATURED PRODUCTS -->
-    <div class="container">
-        <h2 class="section-title">FRESH FROM THE OVEN</h2>
-        <div class="product-grid" id="productGrid">
-            <!-- Products injected via JS -->
-        </div>
-        <div style="text-align: center; margin-top: 40px;">
-            <a href="menu.html" class="btn btn-secondary">VIEW FULL MENU</a>
-        </div>
+            <!-- Menu Bar -->
+            <nav class="win-menubar">
+                <a href="index.html" class="active">File</a>
+                <a href="#edit">Edit</a>
+                <a href="#view">View</a>
+                <a href="favorites.html">Favorites</a>
+                <a href="#tools">Tools</a>
+                <a href="help.html">Help</a>
+                <span style="flex:1"></span>
+                <a href="cart.html" class="cart-link">
+                    🛒 Cart
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </nav>
+
+            <!-- Toolbar -->
+            <div class="win-toolbar">
+                <a href="javascript:history.back()" class="win-tb-btn" title="Back">⬅ Back</a>
+                <a href="javascript:history.forward()" class="win-tb-btn" title="Forward">➡ Forward</a>
+                <span class="win-toolbar-sep"></span>
+                <a href="javascript:window.stop()" class="win-tb-btn" title="Stop">⏹ Stop</a>
+                <a href="javascript:location.reload()" class="win-tb-btn" title="Refresh">🔄 Refresh</a>
+                <a href="index.html" class="win-tb-btn" title="Home">🏠 Home</a>
+                <span class="win-toolbar-sep"></span>
+                <a href="search.html" class="win-tb-btn">🔍 Search</a>
+                <a href="favorites.html" class="win-tb-btn">⭐ Favorites</a>
+                <a href="history.html" class="win-tb-btn">📜 History</a>
+                <span class="win-toolbar-sep"></span>
+                <a href="about.html" class="win-tb-btn">About</a>
+                <a href="contact.html" class="win-tb-btn">Contact</a>
+                <a href="admin.html" class="win-tb-btn">Admin</a>
+            </div>
+
+            <!-- Address Bar -->
+            <div class="win-toolbar" style="gap:4px;">
+                <span style="font-size:11px; white-space:nowrap;">Address</span>
+                <input
+                    type="text"
+                    value="http://www.ramycoukies.com/index.html"
+                    style="flex:1; padding:2px 4px; font-size:11px;
+                           border-top:1px solid #808080; border-left:1px solid #808080;
+                           border-bottom:1px solid #fff; border-right:1px solid #fff;
+                           background:#fff; font-family:inherit;"
+                    readonly
+                />
+                <button class="btn" style="min-width:40px; padding:2px 8px;">Go</button>
+            </div>
+        </header>
+
+        <!-- ═══════════════════════════════════════════════
+             PAGE CONTENT
+        ═══════════════════════════════════════════════ -->
+        <div class="win-client" style="padding:8px;">
+
+            <!-- HERO WINDOW -->
+            <div class="hero win-window" style="margin-bottom:8px;">
+                <div class="hero-titlebar">
+                    <span>🍪</span>
+                    <span>Welcome to Ramy Coukies!</span>
+                </div>
+                <div class="hero-body">
+                    <div class="marquee-bar">
+                        <marquee scrollamount="3">
+                            ★ HOMEMADE COOKIES BAKED BY RAMY ★ NO PRESERVATIVES ★ JUST VIBES ★
+                            PERFECT FOR LATE-NIGHT CRAMMING OR IGNORING YOUR RESPONSIBILITIES ★
+                            NOW ACCEPTING ORDERS VIA WHATSAPP &amp; VIBER ★
+                        </marquee>
+                    </div>
+                    <h1>STOP STUDYING. START EATING.</h1>
+                    <p>Homemade cookies baked by Ramy. No preservatives, just vibes.<br>
+                    Perfect for late-night cramming or ignoring your responsibilities.</p>
+                    <div class="btn-row">
+                        <a href="menu.html" class="btn btn-default">SEE THE GOODS</a>
+                        <a href="cart.html" class="btn">🛒 View Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCTS SECTION -->
+            <div class="container">
+
+                <!-- Group box style title -->
+                <div class="section-title-wrap">
+                    <span class="section-title">📦 Fresh From The Oven</span>
+
+                    <div class="product-grid" id="productGrid">
+                        <!-- Products injected via JS -->
+                    </div>
+
+                    <div style="text-align:right; margin-top:8px; padding-top:6px; border-top:1px solid #808080;">
+                        <a href="menu.html" class="btn">View Full Menu &gt;&gt;</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- INFO PANEL -->
+            <div class="win-dialog" style="max-width:100%; margin:8px 0;">
+                <div class="win-titlebar" style="background: linear-gradient(to right, #0A246A, #A6CAF0);">
+                    <div class="title-left"><span class="title-icon">ℹ️</span><span>Information</span></div>
+                </div>
+                <div class="win-dialog-body" style="padding:10px 14px;">
+                    <span class="win-dialog-icon">🍪</span>
+                    <div class="win-dialog-text">
+                        <strong>Welcome to Ramy Coukies!</strong><br>
+                        All cookies are made fresh to order. Place your order via WhatsApp or Viber.
+                        Delivery within 24 hours. Made with love (and butter).
+                    </div>
+                </div>
+                <div class="win-dialog-footer">
+                    <a href="menu.html" class="btn">OK</a>
+                    <a href="contact.html" class="btn">Contact Us</a>
+                </div>
+            </div>
+
+        </div><!-- /.win-client -->
+
+        <!-- Status Bar -->
+        <footer>
+            <div class="win-statusbar" style="flex:1; border:none; padding:0;">
+                <div class="win-status-pane">✅ Done</div>
+                <div class="win-status-pane" style="flex:0; white-space:nowrap;">🔒 Internet</div>
+                <div class="win-status-pane" style="flex:0; white-space:nowrap;">🍪 Cookies: ON</div>
+            </div>
+        </footer>
+
+    </div><!-- /.win-window #appWindow -->
+
+    <!-- ═══════════════════════════════════════════════
+         WINDOWS TASKBAR
+    ═══════════════════════════════════════════════ -->
+    <div class="win-taskbar">
+        <button class="win-start-btn">
+            <img src="https://win98icons.alexmeub.com/icons/png/window_search-0.png"
+                 onerror="this.style.display='none'"
+                 width="14" height="14" alt="">
+            <strong>Start</strong>
+        </button>
+        <div class="taskbar-sep"></div>
+        <span class="taskbar-item active">🍪 Ramy Coukies</span>
+        <a href="menu.html" class="taskbar-item">🧁 Menu</a>
+        <a href="cart.html" class="taskbar-item">🛒 Cart</a>
+        <div class="taskbar-clock" id="taskbarClock">12:00 PM</div>
     </div>
 
-    <!-- FOOTER -->
-    <footer>
-        <p>&copy; 2026 Ramy Coukies. Made with 🍪 and ☕.</p>
-        <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.7;">No cookies were harmed in the making of this website.</p>
-    </footer>
-
-    <!-- Scripts -->
     <script src="script.js"></script>
+    <script>
+        // Taskbar clock
+        function updateClock() {
+            const now = new Date();
+            let h = now.getHours(), m = now.getMinutes();
+            const ampm = h >= 12 ? 'PM' : 'AM';
+            h = h % 12 || 12;
+            const pad = n => String(n).padStart(2, '0');
+            document.getElementById('taskbarClock').textContent = `${pad(h)}:${pad(m)} ${ampm}`;
+        }
+        updateClock();
+        setInterval(updateClock, 10000);
+
+        // Card hover activation effect
+        document.addEventListener('mouseover', e => {
+            const card = e.target.closest('.product-card');
+            if (!card) return;
+            document.querySelectorAll('.product-card-titlebar')
+                .forEach(t => t.classList.remove('active-card'));
+            const tb = card.querySelector('.product-card-titlebar');
+            if (tb) tb.classList.add('active-card');
+        });
+    </script>
 </body>
 </html>
